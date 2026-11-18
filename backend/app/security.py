@@ -1,28 +1,24 @@
-import os
 import time
-from dotenv import load_dotenv
 from passlib.context import CryptContext
 from jose import jwt
+from .config import get_settings
 
-load_dotenv()
-
-pwd_context = CryptContext(schemes=["pbkdf2_sha256"], deprecated="auto")
-SECRET_KEY = os.environ.get("JWT_SECRET","NO HAY SECRET")
-ALGORITHM = "HS256"
-ACCESS_TOKEN_EXPIRE_SECONDS = int(os.environ.get("JWT_EXPIRE_SECONDS","3600"))
+pwd_context = CryptContext(schemes=['pbkdf2_sha256'], deprecated='auto')
+ALGORITHM = 'HS256'
 
 
 def verify_password(plain, hashed):
     return pwd_context.verify(plain, hashed)
 
+
 def get_password_hash(plain):
     return pwd_context.hash(plain)
 
-def create_access_token(sub:str):
-    payload = {"sub":sub, "exp":int(time.time()) + ACCESS_TOKEN_EXPIRE_SECONDS}
-    return jwt.encode(payload,SECRET_KEY,algorithm=ALGORITHM)
 
-def decode_token(token:str):
-    return jwt.decode(token, SECRET_KEY, algorithms=[ALGORITHM])
-    
-    
+def create_access_token(sub: str):
+    settings = get_settings()
+    return jwt.encode({'sub': sub, 'exp': int(time.time()) + settings.token_seconds}, settings.secret, algorithm=ALGORITHM)
+
+
+def decode_token(token: str):
+    return jwt.decode(token, get_settings().secret, algorithms=[ALGORITHM], options={'require_exp': True, 'require_sub': True})

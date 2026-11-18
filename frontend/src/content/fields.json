@@ -1,0 +1,637 @@
+[
+  {
+    "id": "announcement",
+    "label": "Anuncio",
+    "fields": [
+      {
+        "path": "enabled",
+        "label": "Mostrar esta sección",
+        "type": "checkbox",
+        "maxLength": null,
+        "required": false
+      },
+      {
+        "path": "text",
+        "label": "Texto del anuncio",
+        "type": "text",
+        "maxLength": 200,
+        "required": true
+      },
+      {
+        "path": "extra",
+        "label": "Complemento",
+        "type": "text",
+        "maxLength": 200,
+        "required": false
+      }
+    ]
+  },
+  {
+    "id": "brand",
+    "label": "Marca y navegación",
+    "fields": [
+      {
+        "path": "name",
+        "label": "Nombre de la marca",
+        "type": "text",
+        "maxLength": 80,
+        "required": true
+      },
+      {
+        "path": "tagline",
+        "label": "Bajada de la marca",
+        "type": "text",
+        "maxLength": 200,
+        "required": false
+      },
+      {
+        "path": "logoAlt",
+        "label": "Descripción del logo",
+        "type": "text",
+        "maxLength": 200,
+        "required": true
+      },
+      {
+        "path": "homeLabel",
+        "label": "Enlace a inicio",
+        "type": "text",
+        "maxLength": 80,
+        "required": true
+      },
+      {
+        "path": "budinLabel",
+        "label": "Enlace a budines",
+        "type": "text",
+        "maxLength": 80,
+        "required": true
+      },
+      {
+        "path": "sweetsLabel",
+        "label": "Enlace a cosas dulces",
+        "type": "text",
+        "maxLength": 80,
+        "required": true
+      },
+      {
+        "path": "historyLabel",
+        "label": "Enlace a la historia",
+        "type": "text",
+        "maxLength": 80,
+        "required": true
+      },
+      {
+        "path": "whatsappLabel",
+        "label": "Botón general de WhatsApp",
+        "type": "text",
+        "maxLength": 80,
+        "required": true
+      },
+      {
+        "path": "productButton",
+        "label": "Botón de pedido de productos",
+        "type": "text",
+        "maxLength": 80,
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "hero",
+    "label": "Presentación",
+    "fields": [
+      {
+        "path": "eyebrow",
+        "label": "Etiqueta superior",
+        "type": "text",
+        "maxLength": 200,
+        "required": false
+      },
+      {
+        "path": "titleBefore",
+        "label": "Título: texto inicial",
+        "type": "text",
+        "maxLength": 200,
+        "required": false
+      },
+      {
+        "path": "titleEmphasis",
+        "label": "Título: texto destacado",
+        "type": "text",
+        "maxLength": 200,
+        "required": false
+      },
+      {
+        "path": "titleAfter",
+        "label": "Título: texto final",
+        "type": "text",
+        "maxLength": 200,
+        "required": false
+      },
+      {
+        "path": "description",
+        "label": "Descripción",
+        "type": "textarea",
+        "maxLength": 2000,
+        "required": true
+      },
+      {
+        "path": "catalogButton",
+        "label": "Botón hacia el catálogo",
+        "type": "text",
+        "maxLength": 80,
+        "required": true
+      },
+      {
+        "path": "whatsappButton",
+        "label": "Botón de WhatsApp de la presentación",
+        "type": "text",
+        "maxLength": 80,
+        "required": true
+      },
+      {
+        "path": "imageAlt",
+        "label": "Descripción de la foto",
+        "type": "text",
+        "maxLength": 200,
+        "required": true
+      },
+      {
+        "path": "imageBadge",
+        "label": "Etiqueta sobre la foto",
+        "type": "text",
+        "maxLength": 200,
+        "required": false
+      },
+      {
+        "path": "imageCaption",
+        "label": "Sello de la foto",
+        "type": "text",
+        "maxLength": 200,
+        "required": false
+      },
+      {
+        "path": "bakingTitle",
+        "label": "Título de la nota de horneado",
+        "type": "text",
+        "maxLength": 200,
+        "required": false
+      },
+      {
+        "path": "bakingDescription",
+        "label": "Texto de la nota de horneado",
+        "type": "text",
+        "maxLength": 200,
+        "required": false
+      },
+      {
+        "path": "testimonialEnabled",
+        "label": "Mostrar testimonio",
+        "type": "checkbox",
+        "maxLength": null,
+        "required": false
+      },
+      {
+        "path": "testimonial",
+        "label": "Testimonio",
+        "type": "textarea",
+        "maxLength": 1000,
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "history",
+    "label": "Nuestra historia",
+    "fields": [
+      {
+        "path": "enabled",
+        "label": "Mostrar esta sección",
+        "type": "checkbox",
+        "maxLength": null,
+        "required": false
+      },
+      {
+        "path": "eyebrow",
+        "label": "Etiqueta superior",
+        "type": "text",
+        "maxLength": 200,
+        "required": false
+      },
+      {
+        "path": "title",
+        "label": "Título",
+        "type": "text",
+        "maxLength": 200,
+        "required": true
+      },
+      {
+        "path": "description",
+        "label": "Descripción",
+        "type": "textarea",
+        "maxLength": 2000,
+        "required": true
+      },
+      {
+        "path": "pillars.0.title",
+        "label": "Pilar 1: Título",
+        "type": "text",
+        "maxLength": 200,
+        "required": true
+      },
+      {
+        "path": "pillars.0.description",
+        "label": "Pilar 1: Descripción",
+        "type": "textarea",
+        "maxLength": 2000,
+        "required": true
+      },
+      {
+        "path": "pillars.1.title",
+        "label": "Pilar 2: Título",
+        "type": "text",
+        "maxLength": 200,
+        "required": true
+      },
+      {
+        "path": "pillars.1.description",
+        "label": "Pilar 2: Descripción",
+        "type": "textarea",
+        "maxLength": 2000,
+        "required": true
+      },
+      {
+        "path": "pillars.2.title",
+        "label": "Pilar 3: Título",
+        "type": "text",
+        "maxLength": 200,
+        "required": true
+      },
+      {
+        "path": "pillars.2.description",
+        "label": "Pilar 3: Descripción",
+        "type": "textarea",
+        "maxLength": 2000,
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "catalogs",
+    "label": "Títulos del catálogo",
+    "fields": [
+      {
+        "path": "budin.eyebrow",
+        "label": "Budines: Etiqueta superior",
+        "type": "text",
+        "maxLength": 200,
+        "required": false
+      },
+      {
+        "path": "budin.title",
+        "label": "Budines: Título",
+        "type": "text",
+        "maxLength": 200,
+        "required": true
+      },
+      {
+        "path": "budin.description",
+        "label": "Budines: Descripción",
+        "type": "textarea",
+        "maxLength": 2000,
+        "required": true
+      },
+      {
+        "path": "budin.note",
+        "label": "Budines: Texto complementario",
+        "type": "text",
+        "maxLength": 200,
+        "required": false
+      },
+      {
+        "path": "budin.emptyText",
+        "label": "Budines: Mensaje cuando no hay productos",
+        "type": "textarea",
+        "maxLength": 2000,
+        "required": true
+      },
+      {
+        "path": "sweets.eyebrow",
+        "label": "Cosas dulces: Etiqueta superior",
+        "type": "text",
+        "maxLength": 200,
+        "required": false
+      },
+      {
+        "path": "sweets.title",
+        "label": "Cosas dulces: Título",
+        "type": "text",
+        "maxLength": 200,
+        "required": true
+      },
+      {
+        "path": "sweets.description",
+        "label": "Cosas dulces: Descripción",
+        "type": "textarea",
+        "maxLength": 2000,
+        "required": true
+      },
+      {
+        "path": "sweets.note",
+        "label": "Cosas dulces: Texto complementario",
+        "type": "text",
+        "maxLength": 200,
+        "required": false
+      },
+      {
+        "path": "sweets.emptyText",
+        "label": "Cosas dulces: Mensaje cuando no hay productos",
+        "type": "textarea",
+        "maxLength": 2000,
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "ordering",
+    "label": "Cómo encargar",
+    "fields": [
+      {
+        "path": "enabled",
+        "label": "Mostrar esta sección",
+        "type": "checkbox",
+        "maxLength": null,
+        "required": false
+      },
+      {
+        "path": "eyebrow",
+        "label": "Etiqueta superior",
+        "type": "text",
+        "maxLength": 200,
+        "required": false
+      },
+      {
+        "path": "title",
+        "label": "Título",
+        "type": "text",
+        "maxLength": 200,
+        "required": true
+      },
+      {
+        "path": "description",
+        "label": "Descripción",
+        "type": "textarea",
+        "maxLength": 2000,
+        "required": true
+      },
+      {
+        "path": "steps.0.title",
+        "label": "Paso 1: Título",
+        "type": "text",
+        "maxLength": 200,
+        "required": true
+      },
+      {
+        "path": "steps.0.description",
+        "label": "Paso 1: Descripción",
+        "type": "textarea",
+        "maxLength": 2000,
+        "required": true
+      },
+      {
+        "path": "steps.1.title",
+        "label": "Paso 2: Título",
+        "type": "text",
+        "maxLength": 200,
+        "required": true
+      },
+      {
+        "path": "steps.1.description",
+        "label": "Paso 2: Descripción",
+        "type": "textarea",
+        "maxLength": 2000,
+        "required": true
+      },
+      {
+        "path": "steps.2.title",
+        "label": "Paso 3: Título",
+        "type": "text",
+        "maxLength": 200,
+        "required": true
+      },
+      {
+        "path": "steps.2.description",
+        "label": "Paso 3: Descripción",
+        "type": "textarea",
+        "maxLength": 2000,
+        "required": true
+      },
+      {
+        "path": "guaranteeEnabled",
+        "label": "Mostrar garantía",
+        "type": "checkbox",
+        "maxLength": null,
+        "required": false
+      },
+      {
+        "path": "guaranteeTitle",
+        "label": "Título de la garantía",
+        "type": "text",
+        "maxLength": 200,
+        "required": true
+      },
+      {
+        "path": "guaranteeDescription",
+        "label": "Texto de la garantía",
+        "type": "textarea",
+        "maxLength": 2000,
+        "required": true
+      },
+      {
+        "path": "guaranteeSignature",
+        "label": "Firma de la garantía",
+        "type": "text",
+        "maxLength": 80,
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "events",
+    "label": "Eventos",
+    "fields": [
+      {
+        "path": "enabled",
+        "label": "Mostrar esta sección",
+        "type": "checkbox",
+        "maxLength": null,
+        "required": false
+      },
+      {
+        "path": "eyebrow",
+        "label": "Etiqueta superior",
+        "type": "text",
+        "maxLength": 200,
+        "required": false
+      },
+      {
+        "path": "title",
+        "label": "Título",
+        "type": "text",
+        "maxLength": 200,
+        "required": true
+      },
+      {
+        "path": "description",
+        "label": "Descripción",
+        "type": "textarea",
+        "maxLength": 2000,
+        "required": true
+      },
+      {
+        "path": "button",
+        "label": "Texto del botón",
+        "type": "text",
+        "maxLength": 80,
+        "required": true
+      },
+      {
+        "path": "responseNote",
+        "label": "Nota de respuesta",
+        "type": "text",
+        "maxLength": 200,
+        "required": false
+      }
+    ]
+  },
+  {
+    "id": "footer",
+    "label": "Pie de página",
+    "fields": [
+      {
+        "path": "description",
+        "label": "Descripción",
+        "type": "textarea",
+        "maxLength": 2000,
+        "required": true
+      },
+      {
+        "path": "motto",
+        "label": "Lema",
+        "type": "text",
+        "maxLength": 200,
+        "required": false
+      },
+      {
+        "path": "deliveryTitle",
+        "label": "Título de entregas",
+        "type": "text",
+        "maxLength": 200,
+        "required": true
+      },
+      {
+        "path": "deliveryDescription",
+        "label": "Información de entregas",
+        "type": "textarea",
+        "maxLength": 2000,
+        "required": true
+      },
+      {
+        "path": "deliveryNote",
+        "label": "Nota de entregas",
+        "type": "text",
+        "maxLength": 200,
+        "required": false
+      },
+      {
+        "path": "contactTitle",
+        "label": "Título de contacto",
+        "type": "text",
+        "maxLength": 200,
+        "required": true
+      },
+      {
+        "path": "sealTitle",
+        "label": "Título del sello artesanal",
+        "type": "text",
+        "maxLength": 200,
+        "required": true
+      },
+      {
+        "path": "sealHeading",
+        "label": "Encabezado del sello",
+        "type": "text",
+        "maxLength": 200,
+        "required": true
+      },
+      {
+        "path": "sealDescription",
+        "label": "Texto del sello",
+        "type": "textarea",
+        "maxLength": 2000,
+        "required": true
+      },
+      {
+        "path": "copyright",
+        "label": "Texto de derechos reservados",
+        "type": "text",
+        "maxLength": 200,
+        "required": false
+      }
+    ]
+  },
+  {
+    "id": "contact",
+    "label": "Contacto y mensajes",
+    "fields": [
+      {
+        "path": "whatsappNumber",
+        "label": "Número de WhatsApp",
+        "type": "text",
+        "maxLength": 40,
+        "required": true
+      },
+      {
+        "path": "email",
+        "label": "Email",
+        "type": "text",
+        "maxLength": 254,
+        "required": false
+      },
+      {
+        "path": "hours",
+        "label": "Horarios",
+        "type": "text",
+        "maxLength": 200,
+        "required": true
+      },
+      {
+        "path": "instagram",
+        "label": "Usuario de Instagram",
+        "type": "text",
+        "maxLength": 31,
+        "required": false
+      },
+      {
+        "path": "generalMessage",
+        "label": "Mensaje general de WhatsApp",
+        "type": "textarea",
+        "maxLength": 1000,
+        "required": true
+      },
+      {
+        "path": "eventsMessage",
+        "label": "Mensaje de eventos",
+        "type": "textarea",
+        "maxLength": 1000,
+        "required": true
+      },
+      {
+        "path": "productMessage",
+        "label": "Plantilla de pedido de producto",
+        "type": "textarea",
+        "maxLength": 1000,
+        "required": true
+      }
+    ]
+  }
+]

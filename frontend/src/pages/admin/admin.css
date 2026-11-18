@@ -1,0 +1,199 @@
+.admin-ui {
+  --admin-accent: #6c315b;
+  --admin-accent-strong: #552448;
+  --admin-text: #352731;
+  --admin-muted: #655562;
+  --admin-line: #e4d8e1;
+  --admin-field-line: #bbaaba;
+  --admin-tint: #f4eaf2;
+  background: #faf7f9;
+  color: var(--admin-text);
+}
+
+.admin-header {
+  background: #fff;
+  border-bottom: 1px solid var(--admin-line);
+}
+
+.admin-header-inner,
+.admin-nav,
+.admin-page {
+  width: min(100% - 2rem, 60rem);
+  margin-inline: auto;
+}
+
+.admin-header-inner,
+.admin-page-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .75rem;
+}
+
+.admin-header-inner { padding-block: 1rem; }
+.admin-header-inner strong {
+  display: block;
+  font-family: Georgia, serif;
+  font-size: 1.45rem;
+}
+.admin-header-inner span,
+.admin-hint { color: var(--admin-muted); font-size: .875rem; }
+
+.admin-nav {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .35rem;
+  padding-block-end: .75rem;
+}
+
+.admin-nav a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: .5rem .65rem;
+  border-radius: .6rem;
+  color: var(--admin-muted);
+  font-weight: 650;
+  font-size: .9rem;
+  text-align: center;
+}
+
+.admin-nav a:hover { background: var(--admin-tint); }
+.admin-nav a[aria-current="page"] { background: var(--admin-accent); color: #fff; }
+
+.admin-page { padding-block: clamp(1.4rem, 4vw, 2.5rem); overflow-wrap: anywhere; }
+.admin-page-heading { margin-bottom: 1.25rem; }
+.admin-page-heading h1 { font: clamp(1.8rem, 4vw, 2.4rem)/1.2 Georgia, serif; }
+
+.admin-card,
+.admin-row,
+.admin-empty {
+  background: #fff;
+  border: 1px solid var(--admin-line);
+  border-radius: 1rem;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  min-width: 0;
+}
+
+.admin-card { max-width: 47rem; }
+.admin-row { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
+.admin-empty { color: var(--admin-muted); border-style: dashed; }
+.admin-form,
+.admin-field-grid,
+.admin-recipe-lists { display: grid; gap: 1rem; }
+.admin-field-grid { align-items: start; }
+.admin-ui form label,
+.admin-ui .content-editor > div > label { font-weight: 650; }
+.admin-form label > :is(input, textarea, select) { display: block; margin-top: .3rem; }
+
+.admin-ui input:not([type="file"], [type="checkbox"], [type="radio"]),
+.admin-ui textarea,
+.admin-ui select {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: .6rem .75rem;
+  color: var(--admin-text);
+  font: inherit;
+  font-weight: 400;
+  background: #fff;
+  border: 1px solid var(--admin-field-line);
+  border-radius: .6rem;
+}
+
+.admin-ui select { appearance: auto; }
+.admin-ui textarea { resize: vertical; }
+.admin-ui input::placeholder,
+.admin-ui textarea::placeholder { color: var(--admin-muted); opacity: 1; }
+.admin-ui [aria-invalid="true"] { border-color: #ab324e; }
+.admin-ui input[type="checkbox"] { width: 1.15rem; height: 1.15rem; accent-color: var(--admin-accent); }
+.admin-ui :is(input, textarea, select, button, a, summary):focus-visible {
+  outline: 2px solid var(--admin-accent);
+  outline-offset: 3px;
+}
+
+.admin-ui :is(.admin-button, .recipe-editor button) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: .55rem .9rem;
+  border: 1px solid var(--admin-field-line);
+  border-radius: .65rem;
+  background: #fff;
+  color: var(--admin-accent);
+  font-size: .875rem;
+  font-weight: 700;
+  line-height: 1.35;
+  text-align: center;
+  cursor: pointer;
+}
+
+.admin-ui :is(.admin-button, .recipe-editor button):hover { background: var(--admin-tint); }
+.admin-ui :is(.admin-primary, .recipe-editor .primary) {
+  border-color: var(--admin-accent);
+  background: var(--admin-accent);
+  color: #fff;
+}
+.admin-ui :is(.admin-primary, .recipe-editor .primary):hover { background: var(--admin-accent-strong); }
+.admin-ui .admin-danger { color: #972d45; border-color: #ebc7d0; }
+.admin-ui .admin-danger:hover { background: #fff1f3; }
+.admin-ui :is(button, select, input):disabled { opacity: .55; cursor: not-allowed; }
+.admin-actions { display: flex; flex-wrap: wrap; gap: .65rem; }
+
+.admin-details { border: 1px solid var(--admin-line); border-radius: .75rem; }
+.admin-details > summary { padding: .8rem 1rem; font-weight: 700; cursor: pointer; }
+.admin-details > div { margin-inline: 1rem; }
+.admin-details > .admin-form { padding-bottom: 1rem; }
+
+.admin-image-picker { min-width: 0; }
+.admin-image-picker > label { display: block; margin: 0 0 .4rem; }
+.admin-image-panel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  background: #fbf5fa;
+  border: 1px dashed #a77a9e;
+  border-radius: .75rem;
+}
+.admin-image-panel img {
+  width: 6.5rem;
+  height: 6.5rem;
+  object-fit: cover;
+  border: 1px solid var(--admin-line);
+  border-radius: .65rem;
+}
+.admin-image-info { flex: 1 1 12rem; min-width: 0; display: grid; justify-items: start; gap: .35rem; }
+.admin-image-name { font-size: .9rem; font-weight: 650; overflow-wrap: anywhere; }
+.admin-image-picker input[hidden] { display: none; }
+.recipe-editor > h2 { font: 1.5rem/1.2 Georgia, serif; margin-bottom: .8rem; }
+.recipe-editor label { display: block; margin-bottom: .85rem; }
+.recipe-editor label > :is(input, textarea) { display: block; margin-top: .3rem; }
+.recipe-editor .admin-image-picker > label { margin-bottom: .4rem; }
+.admin-recipe-status {
+  display: inline-block;
+  margin-bottom: .8rem;
+  padding: .3rem .65rem;
+  color: var(--admin-accent);
+  background: var(--admin-tint);
+  border-radius: .4rem;
+  font-size: .875rem;
+}
+.admin-recipe-lists { margin-block: 1.25rem; }
+.admin-recipe-section { min-width: 0; border-top: 1px solid var(--admin-line); padding-top: .65rem; }
+.admin-recipe-section legend { padding-right: .65rem; font: 1.2rem Georgia, serif; }
+.admin-recipe-row { display: flex; flex-wrap: wrap; align-items: end; gap: .35rem .65rem; margin-bottom: .75rem; }
+.recipe-editor .admin-recipe-item { flex: 1 1 16rem; min-width: 0; margin-bottom: 0; font-size: .875rem; }
+.admin-recipe-row-actions { display: flex; gap: .3rem; }
+.admin-ui .admin-recipe-row-actions button { min-width: 44px; padding-inline: .55rem; }
+.admin-recipe-footer { display: grid; justify-items: start; gap: .75rem; margin-top: 1rem; }
+
+@media (min-width: 600px) {
+  .admin-nav { display: flex; flex-wrap: wrap; }
+  .admin-nav a { padding-inline: 1.05rem; }
+  .admin-field-grid { grid-template-columns: 1.4fr 1fr; }
+}

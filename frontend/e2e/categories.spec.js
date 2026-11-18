@@ -1,0 +1,155 @@
+import { test, expect } from '@playwright/test'
+import { readFileSync } from 'node:fs'
+
+const api = 'http://127.0.0.1:8001/api'
+const png = readFileSync(new URL('./product.png', import.meta.url))
+async function login(page) {
+  await page.goto('/admin/categorias')
+  await page.getByLabel('Usuario', { exact: true }).fill('tester')
+  await page.getByLabel('Contraseña', { exact: true }).fill('testing-password')
+  await page.getByRole('button', { name: 'Ingresar', exact: true }).click()
+  await page.getByRole('navigation', { name: 'Administración', exact: true }).getByRole('link', { name: 'Categorías', exact: true }).click()
+  await expect(page.getByRole('heading', { name: 'Categorías', exact: true })).toBeVisible()
+}
+async function auth(request) {
+  const result = await request.post(api + '/auth/login', { form: { username: 'tester', password: 'testing-password' } })
+  return { Authorization: 'Bearer ' + (await result.json()).access_token }
+}
+test('crear categoría, asignar imagen, publicar y renombrar conserva referencias', async ({ page, request }, info) => {
+  const name = 'Tartas ' + info.project.name
+  const productName = 'Tarta de frutilla ' + info.project.name
+  const headers = await auth(request)
+  let productId
+  try {
+    await login(page)
+    await page.getByRole('button', { name: 'Nueva categoría' }).click()
+    await page.getByLabel('Nombre de la categoría').fill(name)
+    await page.getByLabel('Rótulo corto de navegación').fill(name)
+    await page.getByLabel('Descripción (opcional)').fill('Tartas artesanales por encargo')
+    await page.getByLabel('Orden de aparición').fill('0')
+    await page.getByRole('button', { name: 'Guardar categoría' }).click()
+    await expect(page.getByText(/Categoría guardada/)).toBeVisible()
+    const categories = await (await request.get(api + '/categories/', { headers })).json()
+    const category = categories.find((item) => item.name === name)
+    expect(category).toBeTruthy()
+    await page.getByRole('navigation', { name: 'Administración', exact: true }).getByRole('link', { name: 'Productos', exact: true }).click()
+    await page.getByRole('button', { name: '+ Nuevo producto' }).click()
+    await page.getByLabel('Nombre', { exact: true }).fill(productName)
+    await page.getByLabel('Precio', { exact: true }).fill('2200')
+    await page.getByRole('combobox', { name: 'Categoría', exact: true }).selectOption(category.id)
+    const chooseImage = page.getByRole('button', { name: 'Elegir imagen' })
+    const chooser = page.waitForEvent('filechooser')
+    await chooseImage.click()
+    const image = { name: 'tarta.png', mimeType: 'image/png', buffer: png }
+    await (await chooser).setFiles(image)
+    await expect(page.getByText(image.name, { exact: true })).toBeVisible()
+    await expect.poll(() => page.getByRole('img', { name: 'Vista previa de la imagen' }).evaluate((node) => node.naturalWidth)).toBeGreaterThan(0)
+    await page.getByRole('button', { name: 'Quitar selección' }).click()
+    await expect(page.getByRole('img', { name: 'Vista previa de la imagen' })).toHaveCount(0)
+    await page.getByLabel('Imagen', { exact: true }).setInputFiles(image)
+    await page.getByRole('button', { name: 'Guardar', exact: true }).click()
+    await expect(page.getByText(productName, { exact: true })).toBeVisible()
+    const products = await (await request.get(api + '/products/', { headers })).json()
+    const original = products.find((item) => item.name === productName)
+    productId = original.id
+    const visitor = await page.context().newPage()
+    await visitor.goto('/')
+    const section = visitor.locator('#' + category.anchor)
+    await expect(section.getByRole('heading', { name })).toBeVisible()
+    await expect(section.getByText(productName, { exact: true })).toBeVisible()
+    await expect.poll(() => section.getByRole('img', { name: productName }).evaluate((node) => node.naturalWidth)).toBeGreaterThan(0)
+    await page.getByRole('navigation', { name: 'Administración', exact: true }).getByRole('link', { name: 'Categorías', exact: true }).click()
+    await page.getByRole('listitem').filter({ has: page.getByRole('heading', { name, exact: true }) }).getByRole('button', { name: 'Editar' }).click()
+    await page.getByLabel('Nombre de la categoría').fill(name + ' renovadas')
+    await page.getByLabel('Descripción (opcional)').fill('Nueva descripción publicada')
+    await page.getByRole('button', { name: 'Guardar categoría' }).click()
+    await expect(page.getByText(/Categoría guardada/)).toBeVisible()
+    await visitor.reload()
+    await expect(section.getByRole('heading', { name: name + ' renovadas' })).toBeVisible()
+    await expect(section.getByText('Nueva descripción publicada')).toBeVisible()
+    await expect(section.getByText(productName, { exact: true })).toBeVisible()
+    const after = (await (await request.get(api + '/products/', { headers })).json()).find((item) => item.id === productId)
+    expect(after).toEqual(original)
+    const ids = await visitor.locator('section[id]').evaluateAll((nodes) => nodes.map((node) => node.id))
+    expect(ids.indexOf(category.anchor)).toBeLessThan(ids.indexOf('carta-budines'))
+    expect(await visitor.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(info.project.use.viewport.width)
+    if (info.project.name === 'mobile') await visitor.getByRole('button', { name: 'Abrir menú', exact: true }).click()
+    else await visitor.getByRole('button', { name: 'Catálogo', exact: true }).click()
+    await expect(visitor.getByRole('link', { name, exact: true })).toHaveAttribute('href', '#' + category.anchor)
+    await visitor.screenshot({ path: 'test-results/' + info.project.name + '-categories.png', fullPage: true })
+    await visitor.close()
+    await page.getByRole('navigation', { name: 'Administración', exact: true }).getByRole('link', { name: 'Contenido del sitio', exact: true }).click()
+    await page.getByRole('button', { name: 'Vista previa', exact: true }).click()
+    await expect(page.frameLocator('iframe[title="Vista previa del sitio"]').getByRole('heading', { name: name + ' renovadas' })).toBeVisible()
+  } finally {
+    if (productId) expect((await request.delete(api + '/products/' + productId, { headers })).ok()).toBeTruthy()
+  }
+})
+
+test('conflicto conserva borrador, recarga explícita y sesión vencida redirige', async ({ page, request }, info) => {
+  const headers = await auth(request)
+  const response = await request.post(api + '/categories/', { headers, data: { name: 'Conflicto ' + info.project.name } })
+  const category = await response.json()
+  await login(page)
+  await page.getByRole('listitem').filter({ has: page.getByRole('heading', { name: category.name, exact: true }) }).getByRole('button', { name: 'Editar' }).click()
+  await page.getByLabel('Nombre de la categoría').fill('Edición local ' + info.project.name)
+  const id = category.id
+  const fields = Object.fromEntries(['name', 'navigationLabel', 'description', 'eyebrow', 'note', 'emptyText', 'position', 'revision'].map((key) => [key, category[key]]))
+  expect((await request.put(api + '/categories/' + id, { headers, data: { ...fields, description: 'Otra pestaña' } })).ok()).toBeTruthy()
+  await page.getByRole('button', { name: 'Guardar categoría' }).click()
+  await expect(page.getByRole('alert')).toBeVisible()
+  await expect(page.getByLabel('Nombre de la categoría')).toHaveValue('Edición local ' + info.project.name)
+  page.once('dialog', (dialog) => dialog.accept())
+  await page.getByRole('button', { name: 'Recargar categoría' }).click()
+  await expect(page.getByLabel('Descripción (opcional)')).toHaveValue('Otra pestaña')
+  await page.getByLabel('Nombre de la categoría').fill('Otra edición local')
+  await page.route('**/api/categories/*', (route) => route.request().method() === 'PUT' ? route.fulfill({ status: 401, contentType: 'application/json', body: '{"detail":"expired"}' }) : route.continue())
+  await page.getByRole('button', { name: 'Guardar categoría' }).click()
+  await expect(page).toHaveURL(/admin\/login/)
+})
+
+test('fallo de categorías se recupera sin catálogo fijo', async ({ page }) => {
+  await page.route('**/api/categories/public', (route) => route.abort())
+  await page.goto('/')
+  await expect(page.getByRole('alert')).toContainText('No pudimos cargar las categorías')
+  await expect(page.locator('#carta-budines')).toHaveCount(0)
+  await page.unroute('**/api/categories/public')
+  await page.getByRole('button', { name: 'Reintentar categorías' }).click()
+  await expect(page.locator('#carta-budines')).toBeVisible()
+})
+
+test('muchas categorías permiten teclado, desplazamiento y cierre al navegar', async ({ page, request }, info) => {
+  const initial = await (await request.get(api + '/categories/public')).json()
+  const extra = Array.from({ length: 24 }, (_, index) => ({ ...initial[0], id: 'many-' + index, anchor: 'categoria-many-' + index, name: 'Categoría número ' + index, navigationLabel: 'Categoría ' + index + ' con un rótulo largo para navegar por el catálogo' }))
+  await page.route('**/api/categories/public', (route) => route.fulfill({ json: [...initial, ...extra] }))
+  await page.route('**/api/products/public?*', (route) => route.fulfill({ json: [] }))
+  await page.goto('/')
+  await expect(page.locator('#categoria-many-23')).toBeAttached()
+  const mobile = info.project.name === 'mobile'
+  const trigger = page.getByRole('button', { name: mobile ? 'Abrir menú' : 'Catálogo', exact: true })
+  await trigger.click()
+  const nav = page.getByRole('navigation', { name: mobile ? 'Navegación móvil' : 'Categorías del catálogo', exact: true })
+  const last = nav.getByRole('link', { name: extra[23].navigationLabel, exact: true })
+  await last.focus()
+  await page.keyboard.press('Escape')
+  await expect(trigger).toBeFocused()
+  await expect(trigger).toHaveAttribute('aria-expanded', 'false')
+  await trigger.click()
+  if (!mobile) {
+    await expect(nav.getByRole('link').first()).toBeFocused()
+    await page.keyboard.press('ArrowUp')
+    await expect(last).toBeFocused()
+  }
+  await last.click()
+  await expect(nav).toHaveCount(0)
+  await expect(page).toHaveURL(/#categoria-many-23$/)
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(page.viewportSize().width)
+})
+
+test('acceso directo con sesión inválida no habilita categorías', async ({ page }) => {
+  await page.goto('/')
+  await page.evaluate(() => localStorage.setItem('ideastita_admin_token', 'invalid'))
+  await page.goto('/admin/categorias')
+  await expect(page).toHaveURL(/admin\/login/)
+  await expect(page.getByRole('button', { name: 'Nueva categoría' })).toHaveCount(0)
+})
