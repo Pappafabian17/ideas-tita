@@ -1,1 +1,1 @@
-export const LOGO_URL = 'https://lh3.googleusercontent.com/aida-public/AB6AXuBU9jokmJvicsiuqFGwoeNn9O4_k-7E6kjtjk47mN8YJ-VWeEhmAxtz0-zSoJBJh6ab2L8lKa37U2kuRlw6fN2wZ8zKrAbjBZjF7a5bHOgQF2kt6NkUS4K_IpvOUFYD6OcPjWlwDnuldAdt837D3VUXHSlJ5PdyTgQNn1XpsT29VG18sFTsBtqsSbQ4ciEijM0635RV-GIOsII6AhNFWES-DVLl1DiPfeMn_ruP-daOYtzV9iSQfehIEXmWQY7BOe6yKDo'
+export const LOGO_URL = '/ideas-tita-logo.png'

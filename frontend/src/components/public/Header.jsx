@@ -30,7 +30,7 @@ function Header() {
           <img
             src={LOGO_URL}
             alt={brand.logoAlt}
-            className="h-9 sm:h-12 w-9 sm:w-12 object-contain shrink-0 drop-shadow-sm transition-transform duration-300 group-hover:scale-105"
+            className="h-11 w-[31px] shrink-0 rounded-[50%] object-contain sm:h-[52px] sm:w-9"
           />
           <div className="flex flex-col min-w-0">
             <span className="font-headline-md text-headline-md break-words text-plum-deep tracking-tight font-serif group-hover:text-plum-primary transition-colors leading-none">
