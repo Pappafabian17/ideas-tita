@@ -3,7 +3,7 @@ from typing import Annotated, Optional, List
 from pydantic import BaseModel, HttpUrl, Field, StringConstraints, field_validator
 from ..categories import require_category
 from pymongo import ReturnDocument
-from ..images import store_product_image
+from ..images import clean_product_image, store_product_image
 from ..db import get_db
 from .auth import get_admin
 from bson import ObjectId
@@ -187,9 +187,10 @@ async def delete_product(id:str, admin = Depends(get_admin), db=Depends(get_db))
     oid = ObjectId(id)
   except Exception:
     raise HTTPException(status_code=400, detail="Id invalido")
-  res = await db["products"].delete_one({"_id":oid})
-  if res.deleted_count == 0 :
+  previous = await db["products"].find_one_and_delete({"_id":oid})
+  if previous is None:
     raise HTTPException(status_code=404, detail="Not found")
+  await clean_product_image(db, previous.get("image_path"))
   return {"ok" :True}
 
 

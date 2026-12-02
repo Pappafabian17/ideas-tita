@@ -17,6 +17,7 @@ class Settings:
     uploads_dir: Path
     recipe_images_dir: Path
     origins: tuple[str, ...]
+    image_storage: str
 
 
 def get_settings():
@@ -39,6 +40,9 @@ def get_settings():
     recipe_directory = recipe_directory.resolve()
     if recipe_directory == directory or directory in recipe_directory.parents:
         raise RuntimeError('RECIPE_IMAGES_DIR debe estar fuera del directorio público UPLOADS_DIR.')
+    image_storage = os.getenv('IMAGE_STORAGE', 'local').strip().lower()
+    if image_storage not in {'local', 'mongo'}:
+        raise RuntimeError('IMAGE_STORAGE debe ser local o mongo.')
     return Settings(
         secret=secret,
         mongo_uri=os.getenv('MONGO_URI', 'mongodb://127.0.0.1:27017'),
@@ -47,4 +51,5 @@ def get_settings():
         uploads_dir=directory.resolve(),
         recipe_images_dir=recipe_directory,
         origins=tuple(s.strip() for s in os.getenv('CORS_ORIGINS', 'http://localhost:5173').split(',') if s.strip()),
+        image_storage=image_storage,
     )

@@ -7,7 +7,8 @@ from pymongo import ReturnDocument
 from ..db import get_db
 from ..recipes import RecipeIn, RecipeUpdate, Revision, admin_out, public_out, find_recipe, require_revision
 from ..categories import name_key
-from ..recipe_images import serve_image, upload_image, clean_images, image_path
+from ..images import serve_image, image_exists
+from ..recipe_images import upload_image, clean_images
 from .auth import get_admin
 
 router = APIRouter()
@@ -48,7 +49,7 @@ async def public_detail(id: str, response: Response, db=Depends(get_db)):
 
 @router.get('/public/{id}/image')
 async def public_image(id: str, db=Depends(get_db)):
-    return serve_image((await public_document(db, id))['published'].get('image'))
+    return await serve_image(db, 'recipe', (await public_document(db, id))['published'].get('image'))
 
 @router.get('/')
 async def admin_list(response: Response, admin=Depends(get_admin), db=Depends(get_db)):
@@ -86,7 +87,7 @@ async def update(id: str, data: RecipeUpdate, response: Response, admin=Depends(
 
 @router.get('/{id}/image')
 async def private_image(id: str, admin=Depends(get_admin), db=Depends(get_db)):
-    return serve_image((await find_recipe(db, id))['working'].get('image'))
+    return await serve_image(db, 'recipe', (await find_recipe(db, id))['working'].get('image'))
 
 @router.post('/{id}/image')
 async def image(id: str, response: Response, revision: Annotated[int, Form(ge=1)], file: UploadFile = File(...), admin=Depends(get_admin), db=Depends(get_db)):
@@ -102,7 +103,7 @@ async def publish(id: str, data: Revision, response: Response, admin=Depends(get
     missing = [key for key in ('ingredients', 'steps', 'image') if not working.get(key)]
     if missing:
         raise HTTPException(422, [{'loc': ['body', key], 'msg': 'Completá este campo antes de publicar.'} for key in missing])
-    if not image_path(working['image']).is_file():
+    if not await image_exists(db, 'recipe', working['image']):
         raise HTTPException(422, 'Volvé a subir la imagen antes de publicar.')
     previous = (document.get('published') or {}).get('image')
     updated = await change(db, id, data.revision, {'published': deepcopy(working), 'published_at': datetime.now(timezone.utc)})

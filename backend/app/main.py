@@ -1,5 +1,5 @@
 from contextlib import asynccontextmanager
-from fastapi import FastAPI, Request
+from fastapi import Depends, FastAPI, Request
 from fastapi.responses import JSONResponse
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
@@ -9,7 +9,8 @@ from .routers import auth, products, site_content, categories, recipes
 from .recipes import initialize_recipes
 from .categories import initialize_categories
 from .site_content import initialize_content
-from .db import connect_db, close_db
+from .images import serve_image
+from .db import connect_db, close_db, get_db
 
 
 def create_app():
@@ -19,11 +20,11 @@ def create_app():
     async def lifespan(app):
         await connect_db()
         try:
-            from .db import get_db
             content_document = await initialize_content(get_db())
             await initialize_categories(get_db(), content_document['content'])
             await initialize_recipes(get_db())
-            settings.uploads_dir.mkdir(parents=True, exist_ok=True)
+            if settings.image_storage == 'local':
+                settings.uploads_dir.mkdir(parents=True, exist_ok=True)
             yield
         finally:
             await close_db()
@@ -38,7 +39,12 @@ def create_app():
         return response
     app.add_middleware(CORSMiddleware, allow_origins=list(settings.origins), allow_credentials=True,
                        allow_methods=['*'], allow_headers=['*'])
-    app.mount('/uploads', StaticFiles(directory=settings.uploads_dir, check_dir=False), name='uploads')
+    if settings.image_storage == 'mongo':
+        @app.api_route('/uploads/{name}', methods=['GET', 'HEAD'])
+        async def product_image(name: str, db=Depends(get_db)):
+            return await serve_image(db, 'product', name)
+    else:
+        app.mount('/uploads', StaticFiles(directory=settings.uploads_dir, check_dir=False), name='uploads')
 
     @app.exception_handler(PyMongoError)
     async def database_unavailable(request: Request, exc: PyMongoError):

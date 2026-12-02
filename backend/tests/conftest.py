@@ -16,11 +16,12 @@ from app.bootstrap import create_admin
 
 
 @pytest.fixture
-def client(monkeypatch, tmp_path):
+def client(monkeypatch, tmp_path, request):
     name = 'ideastita_test_' + uuid4().hex
     monkeypatch.setenv('MONGO_DB', name)
     monkeypatch.setenv('UPLOADS_DIR', str(tmp_path / 'uploads'))
     monkeypatch.setenv('RECIPE_IMAGES_DIR', str(tmp_path / 'recipe-images'))
+    monkeypatch.setenv('IMAGE_STORAGE', getattr(request, 'param', 'local'))
     with TestClient(create_app()) as api:
         api.portal.call(create_admin, db.get_db(), 'tester', 'testing-password')
         yield api

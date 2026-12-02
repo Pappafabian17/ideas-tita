@@ -109,6 +109,7 @@ def test_zero_and_omitted_or_null_image(client, auth):
 
 
 @pytest.mark.parametrize('format', ['PNG', 'JPEG', 'WEBP'])
+@pytest.mark.parametrize('client', ['local', 'mongo'], indirect=True)
 def test_upload_real_formats_and_external_replacement(client, auth, format):
     product = create(client, auth, image_url='https://example.com/external.jpg')
     data = image_bytes(format)
@@ -119,6 +120,8 @@ def test_upload_real_formats_and_external_replacement(client, auth, format):
     public = client.get('/api/products/public').json()[0]
     assert 'image_path' not in public
     assert client.get(public['image_url']).content == data
+    assert client.delete('/api/products/' + product['id'], headers=auth).status_code == 200
+    assert client.get(public['image_url']).status_code == 404
 
 
 @pytest.mark.parametrize('data,status', [(b'', 422), (b'not an image', 422), (b'GIF89a broken', 422),

@@ -21,6 +21,14 @@ Antes de respaldar, detener escritores. `python -m app.migrate_uploads --apply` 
 
 ## Instalación y configuración
 
+### Fotos persistentes en MongoDB Atlas
+
+En Render configurá `IMAGE_STORAGE=mongo` junto con `MONGO_URI` y `MONGO_DB`. El backend guarda las nuevas subidas en la colección `images` de esa base. Las fotos de productos conservan la ruta `/uploads/{nombre}` y las de recetas se entregan por sus endpoints públicos o autenticados según el estado de publicación. En desarrollo local el valor predeterminado es `IMAGE_STORAGE=local`.
+
+Si ya hay contenido local, respaldá la base y las carpetas de imágenes, detené las escrituras e importá las colecciones a la base de destino. Desde `backend`, con `MONGO_URI` y `MONGO_DB` apuntando al destino y con `UPLOADS_DIR` y `RECIPE_IMAGES_DIR` apuntando a las carpetas originales, ejecutá primero `python -m app.import_images` para comprobar referencias y estimar espacio. Después ejecutá `python -m app.import_images --apply`. El comando importa las fotos de productos y las versiones de borrador y publicación de recetas, conserva los nombres de referencia y se puede repetir tras un corte. Si el inventario reporta archivos históricos faltantes, recuperalos en su carpeta canónica antes de aplicar.
+
+Activá el modo MongoDB después de importar las fotos y verificá el catálogo, las recetas publicadas y el acceso autenticado a los borradores. Para respaldos de ese modo, incluí la colección `images` junto con las demás colecciones.
+
 Python 3.11.5 y MongoDB 8 se comprobaron durante la estabilización. En PowerShell, desde `backend`:
 
 ```powershell

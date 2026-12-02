@@ -52,6 +52,7 @@ def test_private_draft_and_errors(client, auth, monkeypatch):
         patch.setattr('motor.motor_asyncio.AsyncIOMotorCollection.insert_one',AsyncMock(side_effect=OperationFailure('failed')))
         assert client.post(BASE+'/',json={'title':'x'},headers=auth).status_code==503
 
+@pytest.mark.parametrize('client', ['local', 'mongo'], indirect=True)
 def test_publication_photo_snapshots_and_restart(client, auth):
     original_content=client.get('/api/site-content/',headers=auth).json()
     saved=create(client,auth,ingredients=['200 g harina','2 huevos'],steps=['Mezclar','Hornear'],tags=['Para el mate'])
