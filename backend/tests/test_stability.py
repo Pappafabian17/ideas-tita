@@ -3,7 +3,7 @@ import os
 import time
 from io import BytesIO
 from pathlib import Path
-from unittest.mock import AsyncMock
+from unittest.mock import AsyncMock, Mock
 from uuid import uuid4
 
 import pytest
@@ -12,7 +12,7 @@ from fastapi import HTTPException
 from jose import jwt
 from PIL import Image
 from pymongo import MongoClient
-from pymongo.errors import OperationFailure
+from pymongo.errors import ConfigurationError, OperationFailure, ServerSelectionTimeoutError
 
 from app import db
 from app.bootstrap import create_admin
@@ -50,6 +50,22 @@ def test_unavailable_db_has_safe_diagnostic(monkeypatch):
         asyncio.run(db.connect_db())
     assert 'MongoDB' in str(error.value)
     assert 'private-password' not in str(error.value)
+
+
+@pytest.mark.parametrize('failure, detail', [
+    (OperationFailure('bad auth: private-password', code=8000), 'rechazó la autenticación'),
+    (ConfigurationError('DNS failure: private-password'), 'resolución DNS'),
+    (ServerSelectionTimeoutError('private-password'), 'No se alcanzó el clúster'),
+])
+def test_atlas_startup_diagnostic_omits_driver_message(monkeypatch, failure, detail):
+    connection = Mock()
+    connection.admin.command = AsyncMock(side_effect=failure)
+    monkeypatch.setattr(db, 'AsyncIOMotorClient', lambda *args, **kwargs: connection)
+    with pytest.raises(RuntimeError, match=detail) as error:
+        asyncio.run(db.connect_db())
+    assert 'private-password' not in str(error.value)
+    assert error.value.__suppress_context__
+    connection.close.assert_called_once()
 
 
 def test_upload_directory_is_independent_of_cwd(monkeypatch, tmp_path):
